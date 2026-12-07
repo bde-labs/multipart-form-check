@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t . -v
+shopt -s globstar dotglob nullglob
+for path in **/*; do
+    if [[ -L "$path" || "${path##*/}" == __pycache__ ]]; then
+        printf 'invalid tree entry: %s\n' "$path" >&2
+        exit 1
+    fi
+    if [[ -f "$path" ]]; then
+        python3 -B - "$path" <<'PY'
+import sys
+
+with open(sys.argv[1], 'rb') as source:
+    data = source.read()
+if b'\0' in data:
+    sys.exit('NUL byte: ' + sys.argv[1])
+try:
+    data.decode('utf-8')
+except UnicodeDecodeError:
+    sys.exit('not UTF-8: ' + sys.argv[1])
+PY
+    fi
+done

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t . -v
+python3 -B - <<'PY'
+import pathlib
+import sys
+
+from multipart_form_check.hygiene import tree_problem
+
+problem = tree_problem(pathlib.Path("."))
+if problem:
+    sys.exit(problem)
+PY

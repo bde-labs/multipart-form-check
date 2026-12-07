@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multipart-form-check"
+version = "0.1.0"
+description = "Report the strict multipart form boundary, the kept parts, and three lenient disagreements."
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+keywords = ["multipart", "form-data", "boundary", "rfc7578", "rfc2046", "http", "cli"]
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/multipart-form-check"
+Repository = "https://github.com/bde-labs/multipart-form-check"
+Issues = "https://github.com/bde-labs/multipart-form-check/issues"
+
+[project.scripts]
+multipart-form-check = "multipart_form_check.cli:main"
+
+[tool.setuptools]
+packages = ["multipart_form_check"]
